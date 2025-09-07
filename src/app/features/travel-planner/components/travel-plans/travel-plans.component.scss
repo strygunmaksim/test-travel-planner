@@ -1,0 +1,32 @@
+.title {
+  font-weight: 500;
+}
+
+.items {
+  &:not(:last-child) {
+    margin-bottom: 1rem;
+  }
+}
+
+.place-form {
+  margin: 2rem 0;
+}
+
+.empty {
+  padding: 2rem 0;
+}
+
+.place-duration {
+  .name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 50%;
+    font-weight: 500;
+  }
+
+  .date-duration {
+    margin-top: .5rem;
+  }
+}

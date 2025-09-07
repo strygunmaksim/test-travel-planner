@@ -1,3 +1,7 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { TravelPlannerComponent } from "@features/travel-planner/pages/travel-planner/travel-planner.component";
+
+export const routes: Routes = [
+  { path: '', component: TravelPlannerComponent }
+];

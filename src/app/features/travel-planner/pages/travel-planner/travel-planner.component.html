@@ -1,0 +1,27 @@
+<div class="header">
+  <h1 class="title">Travel Planner</h1>
+  <p class="subtitle">
+    Plan your perfect city trips with specific places and dates
+  </p>
+</div>
+
+<div class="planner-container">
+  <p-card class="card">
+    <h2>Search Cities</h2>
+
+    <app-search-travel-entity
+      placeholder="Search for cities (Berlin, Paris, Tokyo..)" category="boundary"
+      [clearAfterSelected]="true"
+      (onSelectedCity)="onSelectedElement($event)">
+    </app-search-travel-entity>
+  </p-card>
+
+  <app-travel-plans
+    [travelPlans]="travelPlans()"
+    (removeCity)="onRemoveCity($event)"
+    (removePlace)="onRemovePlace($event)"
+    (addPlace)="onAddPlace($event)">
+  </app-travel-plans>
+</div>
+
+<p-toast position="bottom-right" key="br" />

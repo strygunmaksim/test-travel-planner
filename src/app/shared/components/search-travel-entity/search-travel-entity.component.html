@@ -1,0 +1,32 @@
+<p-autoComplete
+  styleClass="w-100"
+  inputStyleClass="w-100"
+  appendTo="body"
+  optionLabel="display_name"
+  [formControl]="searchControl"
+  [placeholder]="placeholder"
+  [suggestions]="(cityList$ | async) ?? []"
+  (onSelect)="onSelectedElement($event)">
+
+  <ng-template #header>
+    @if (loading$ | async) {
+      <div class="flex align-items justify-center py-2">
+        <span class="mr-1">Searching</span>
+        <p-progress-spinner ariaLabel="loading" [style]="{ width: '25px', height: '25px' }" />
+      </div>
+    }
+  </ng-template>
+
+  <ng-template let-country #item>
+    @if ((loading$ | async) === false) {
+      <div class="name">{{ country.display_name }}</div>
+    }
+  </ng-template>
+
+  <ng-template #empty>
+    @if ((loading$ | async) === false) {
+      <div class="p-2">No found</div>
+    }
+  </ng-template>
+
+</p-autoComplete>
